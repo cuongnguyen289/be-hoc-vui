@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bé Học Vui - Tiếng Việt và Toán</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Confetti cho phần thưởng -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts cho UI đẹp gọn gàng -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#FF6B6B',
+                        secondary: '#4ECDC4',
+                        accent: '#FFE66D',
+                        success: '#88D49E',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-blue-50 text-gray-800 font-sans min-h-screen overflow-x-hidden select-none">
+    <!-- Header -->
+    <header class="bg-white shadow-md rounded-b-3xl p-4 flex justify-between items-center fixed w-full top-0 z-50">
+        <h1 class="text-xl md:text-3xl font-black text-primary flex items-center gap-2 cursor-pointer" onclick="app.showScreen('main-menu')">
+            🌟 Bé Học Vui
+        </h1>
+        <button onclick="app.showScreen('main-menu')" class="bg-blue-100 hover:bg-blue-200 text-blue-600 font-bold py-2 px-3 md:px-4 rounded-full transition-transform transform hover:scale-105 hidden text-sm md:text-base" id="back-btn">
+            🔙 Quay Lại
+        </button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="pt-24 pb-8 px-4 max-w-5xl mx-auto min-h-[calc(100vh-80px)] flex flex-col items-center justify-center" id="screens">
+        
+        <!-- Screen: Main Menu -->
+        <section id="screen-main-menu" class="w-full flex-grow flex flex-col items-center justify-center gap-6">
+            <h2 class="text-2xl md:text-5xl font-black text-center text-secondary mb-4 md:mb-8 animate-bounce">Con Muốn Học Gì Nào?</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 w-full max-w-2xl px-2">
+                <button onclick="app.showScreen('vietnamese-menu')" class="bg-primary hover:bg-red-400 text-white p-6 md:p-8 rounded-3xl shadow-[0_8px_0_#c92a2a] hover:shadow-[0_4px_0_#c92a2a] hover:translate-y-1 transition-all flex flex-col items-center gap-2 md:gap-4">
+                    <span class="text-6xl md:text-8xl">📚</span>
+                    <span class="text-xl md:text-4xl font-black">Tiếng Việt</span>
+                </button>
+                
+                <button onclick="app.showScreen('math-menu')" class="bg-secondary hover:bg-teal-400 text-white p-6 md:p-8 rounded-3xl shadow-[0_8px_0_#0ca678] hover:shadow-[0_4px_0_#0ca678] hover:translate-y-1 transition-all flex flex-col items-center gap-2 md:gap-4">
+                    <span class="text-6xl md:text-8xl">🔢</span>
+                    <span class="text-xl md:text-4xl font-black">Toán Học</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Screen: Vietnamese Menu -->
+        <section id="screen-vietnamese-menu" class="w-full hidden flex-grow flex flex-col items-center justify-center gap-6">
+            <h2 class="text-2xl md:text-5xl font-black text-center text-primary mb-4 md:mb-8">Bé Học Tiếng Việt</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 w-full max-w-2xl px-2">
+                <button onclick="app.startAlphabet()" class="bg-accent hover:bg-yellow-300 text-gray-800 p-6 md:p-8 rounded-3xl shadow-[0_8px_0_#f08c00] transition-all flex flex-col items-center gap-2 md:gap-4">
+                    <span class="text-6xl md:text-8xl">A B C</span>
+                    <span class="text-xl md:text-3xl font-black">Học Chữ Cái</span>
+                </button>
+                <button onclick="app.startWordMatch()" class="bg-purple-400 hover:bg-purple-300 text-white p-6 md:p-8 rounded-3xl shadow-[0_8px_0_#7048e8] transition-all flex flex-col items-center gap-2 md:gap-4">
+                    <span class="text-6xl md:text-8xl">🧩</span>
+                    <span class="text-xl md:text-3xl font-black">Ghép Chữ</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Screen: Math Menu -->
+        <section id="screen-math-menu" class="w-full hidden flex-grow flex flex-col items-center justify-center gap-6">
+            <h2 class="text-2xl md:text-5xl font-black text-center text-secondary mb-4 md:mb-8">Bé Học Toán</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 w-full max-w-2xl px-2">
+                <button onclick="app.startMathCalc()" class="bg-orange-400 hover:bg-orange-300 text-white p-6 md:p-8 rounded-3xl shadow-[0_8px_0_#e8590c] transition-all flex flex-col items-center gap-2 md:gap-4">
+                    <span class="text-5xl md:text-8xl">➕➖</span>
+                    <span class="text-xl md:text-3xl font-black">Cộng Trừ</span>
+                </button>
+                <button onclick="app.startMathCount()" class="bg-pink-400 hover:bg-pink-300 text-white p-6 md:p-8 rounded-3xl shadow-[0_8px_0_#a61e4d] transition-all flex flex-col items-center gap-2 md:gap-4">
+                    <span class="text-5xl md:text-8xl">🍎</span>
+                    <span class="text-xl md:text-3xl font-black">Tập Đếm</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Screen: Alphabet -->
+        <section id="screen-alphabet" class="w-full hidden flex-grow flex flex-col items-center h-full gap-2 md:gap-4">
+            <h2 class="text-xl md:text-4xl font-black text-center text-blue-600 mb-0 md:mb-2">Bấm vào chữ để nghe nào!</h2>
+            <div class="w-full flex-grow flex justify-center items-center h-32 md:h-64 mt-2 mb-2">
+                <div id="big-letter" class="text-8xl md:text-[200px] font-black text-primary transition-all duration-300 transform scale-100 flex items-center justify-center h-full">...</div>
+            </div>
+            <div class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-8 gap-2 md:gap-4 w-full max-h-[40vh] md:max-h-[45vh] overflow-y-auto content-start py-2 px-1 custom-scrollbar" id="alphabet-grid">
+                <!-- Chữ cái đổ vào đây bằng JS -->
+            </div>
+        </section>
+
+        <!-- Screen: Word Match -->
+        <section id="screen-word-match" class="w-full hidden flex-grow flex flex-col items-center justify-center gap-4 md:gap-6">
+            <h2 class="text-xl md:text-4xl font-black text-center text-purple-600 mb-2">Tìm chữ còn thiếu cho đúng hình nhé!</h2>
+            <div class="text-7xl md:text-9xl mb-2 md:mb-4 animate-bounce" id="word-image">🐶</div>
+            
+            <div class="flex gap-2 text-4xl md:text-7xl font-black mb-4 md:mb-8" id="word-display">
+                <!-- Word parts here -->
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 md:gap-4" id="word-options">
+                <!-- Options here -->
+            </div>
+        </section>
+
+        <!-- Screen: Math Calc -->
+        <section id="screen-math-calc" class="w-full hidden flex-grow flex flex-col items-center justify-center gap-4 md:gap-6">
+            <h2 class="text-xl md:text-4xl font-black text-center text-orange-600 mb-2 md:mb-4">Tính xem bằng bao nhiêu nhé!</h2>
+            
+            <div class="flex items-center justify-center gap-2 md:gap-8 text-5xl sm:text-7xl md:text-8xl font-black text-gray-700 bg-white p-6 md:p-12 rounded-[2rem] md:rounded-[3rem] shadow-xl border-4 md:border-8 border-orange-200">
+                <span id="math-num1">5</span>
+                <span id="math-op" class="text-orange-500 mx-1 md:mx-0">+</span>
+                <span id="math-num2">3</span>
+                <span class="text-gray-400 mx-1 md:mx-0">=</span>
+                <span id="math-answer" class="text-blue-500 w-12 md:w-32 text-center pb-1 md:pb-2 border-b-4 md:border-b-8 border-dashed border-blue-200">?</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 md:gap-8 mt-6 md:mt-12 w-full max-w-lg px-2" id="math-options">
+                <!-- Nút chọn đáp án sẽ vào đây -->
+            </div>
+        </section>
+
+        <!-- Screen: Math Count -->
+        <section id="screen-math-count" class="w-full hidden flex-grow flex flex-col items-center justify-center gap-4">
+            <h2 class="text-xl md:text-4xl font-black text-center text-pink-600 mb-2">Có bao nhiêu quả táo? Chạm để đếm nhé!</h2>
+            
+            <div class="flex-grow flex items-center justify-center w-full min-h-[200px] md:min-h-[350px]">
+                <div class="flex flex-wrap justify-center content-center gap-3 md:gap-8 max-w-3xl" id="count-items-container">
+                    <!-- Táo sẽ mọc ra ở đây -->
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 md:gap-6 mt-4 w-full max-w-md px-2" id="count-options">
+                <!-- Nút số -->
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
